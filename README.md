@@ -40,7 +40,10 @@ A Gradio app and MCP server for [Crossly](https://crossly.net), the crosslisting
 Crossly store: inventory, listings on eBay, Poshmark, Mercari, Depop, Etsy and other marketplaces, orders, sales and
 open offers, plus marketplace connection health. All tools are read-only.
 
-The Space stores no credentials. Each caller brings their own Crossly personal access token
+**The hosted Space is not published yet.** `https://crossly-crossly-mcp.hf.space/` does not exist today (it returns
+404), so run the app locally as shown below. This page will link the live Space once it is published.
+
+The app stores no credentials. Each caller brings their own Crossly personal access token
 ([create one](https://crossly.net/settings/api/tokens/new); a free account is enough).
 
 ## Quick start
@@ -68,20 +71,21 @@ To connect an MCP client, see [Use it as an MCP server](#use-it-as-an-mcp-server
 
 ## Use it as an MCP server
 
-The MCP endpoint is `https://crossly-crossly-mcp.hf.space/gradio_api/mcp/`. Send your token as a header:
+Start the app locally (see [Quick start](#quick-start)); the MCP endpoint is then
+`http://127.0.0.1:7860/gradio_api/mcp/`. Send your token as a header:
 
 ```json
 {
   "mcpServers": {
     "crossly-hf": {
-      "url": "https://crossly-crossly-mcp.hf.space/gradio_api/mcp/",
+      "url": "http://127.0.0.1:7860/gradio_api/mcp/",
       "headers": { "X-Crossly-Token": "crossly_pat_live_..." }
     }
   }
 }
 ```
 
-For the full Crossly API (crossposting, repricing, delisting, answering offers, shipping) use Crossly's hosted MCP
+Once the Space is published, the same endpoint will be served from its `hf.space` address. For the full Crossly API (crossposting, repricing, delisting, answering offers, shipping) use Crossly's hosted MCP
 server instead: `https://crossly.net/mcp` with OAuth sign-in. See https://crossly.net/docs/mcp-agent.
 
 ## Links
