@@ -16,7 +16,25 @@ tags:
   - crosslisting
 ---
 
-# Crossly MCP Space
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+
+<h1 align="center">Crossly MCP Space</h1>
+
+<p align="center">A Gradio app and read-only MCP server for a Crossly reselling store: inventory, listings, orders, sales, offers and marketplace health.</p>
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/mcp-server.svg" alt="mcp server" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-hf-space/actions/workflows/check.yml"><img src="https://github.com/crossly-dev/crossly-hf-space/actions/workflows/check.yml/badge.svg" alt="check" height="20"></a> <a href="https://github.com/crossly-dev/crossly-hf-space/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-hf-space" alt="License" height="20"></a>
+</p>
+
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/mcp-agent">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
 A Gradio app and MCP server for [Crossly](https://crossly.net), the crosslisting platform for resellers. It reads a
 Crossly store: inventory, listings on eBay, Poshmark, Mercari, Depop, Etsy and other marketplaces, orders, sales and
@@ -24,6 +42,17 @@ open offers, plus marketplace connection health. All tools are read-only.
 
 The Space stores no credentials. Each caller brings their own Crossly personal access token
 ([create one](https://crossly.net/settings/api/tokens/new); a free account is enough).
+
+## Quick start
+
+Run it locally, with your own [Crossly personal access token](https://crossly.net/settings/api/tokens/new) (a free account is enough):
+
+```bash
+pip install -r requirements.txt
+python app.py   # UI at http://127.0.0.1:7860, MCP at /gradio_api/mcp/
+```
+
+To connect an MCP client, see [Use it as an MCP server](#use-it-as-an-mcp-server).
 
 ## Tools
 
@@ -55,13 +84,6 @@ The MCP endpoint is `https://crossly-crossly-mcp.hf.space/gradio_api/mcp/`. Send
 For the full Crossly API (crossposting, repricing, delisting, answering offers, shipping) use Crossly's hosted MCP
 server instead: `https://crossly.net/mcp` with OAuth sign-in. See https://crossly.net/docs/mcp-agent.
 
-## Run locally
-
-```bash
-pip install -r requirements.txt
-python app.py   # UI at http://127.0.0.1:7860, MCP at /gradio_api/mcp/
-```
-
 ## Links
 
 - Source: https://github.com/crossly-dev/crossly-hf-space
@@ -69,3 +91,13 @@ python app.py   # UI at http://127.0.0.1:7860, MCP at /gradio_api/mcp/
 - Support: support@crossly.net · Privacy: https://crossly.net/legal/privacy · Terms: https://crossly.net/legal/terms
 
 MIT licensed.
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
