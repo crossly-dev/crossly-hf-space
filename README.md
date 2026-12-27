@@ -1,14 +1,13 @@
 ---
 title: Crossly MCP
 emoji: 🛍️
-colorFrom: indigo
-colorTo: pink
-sdk: gradio
-sdk_version: 6.32.0
-app_file: app.py
+colorFrom: gray
+colorTo: green
+sdk: static
+app_file: index.html
 pinned: false
 license: mit
-short_description: Read a Crossly reselling store over MCP
+short_description: Crossly MCP server for AI agents
 tags:
   - mcp-server
   - ecommerce
@@ -20,9 +19,9 @@ tags:
   <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
 </p>
 
-<h1 align="center">Crossly MCP Space</h1>
+<h1 align="center">Crossly MCP server</h1>
 
-<p align="center">A Gradio app and read-only MCP server for a Crossly reselling store: inventory, listings, orders, sales, offers and marketplace health.</p>
+<p align="center">Connect an AI agent to a Crossly reselling store: inventory, listings, orders and offers.</p>
 
 <p align="center">
   <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/mcp-server.svg" alt="mcp server" height="28"></a><br>
@@ -36,62 +35,21 @@ tags:
   <a href="https://github.com/crossly-dev">All Crossly repos</a>
 </p>
 
-A Gradio app and MCP server for [Crossly](https://crossly.net), the crosslisting platform for resellers. It reads a
-Crossly store: inventory, listings on eBay, Poshmark, Mercari, Depop, Etsy and other marketplaces, orders, sales and
-open offers, plus marketplace connection health. All tools are read-only.
+This Space is a static page ([`index.html`](index.html)) that explains how to connect an AI agent to
+[Crossly](https://crossly.net), the crosslisting platform for resellers.
 
-**The hosted Space is not published yet.** `https://crossly-crossly-mcp.hf.space/` does not exist today (it returns
-404), so run the app locally as shown below. This page will link the live Space once it is published.
+The MCP server itself is hosted by Crossly at **https://crossly.net/mcp** (Streamable HTTP, sign in with Crossly via
+OAuth, or send a personal access token). You can also run it locally with `npx -y @crossly/mcp` and `CROSSLY_PAT`.
+See the [MCP guide](https://crossly.net/docs/mcp-agent) and [crossly-dev/crossly-mcp](https://github.com/crossly-dev/crossly-mcp).
 
-The app stores no credentials. Each caller brings their own Crossly personal access token
-([create one](https://crossly.net/settings/api/tokens/new); a free account is enough).
+## Gradio example
 
-## Quick start
-
-Run it locally, with your own [Crossly personal access token](https://crossly.net/settings/api/tokens/new) (a free account is enough):
-
-```bash
-pip install -r requirements.txt
-python app.py   # UI at http://127.0.0.1:7860, MCP at /gradio_api/mcp/
-```
-
-To connect an MCP client, see [Use it as an MCP server](#use-it-as-an-mcp-server).
-
-## Tools
-
-| Tool | What it does |
-| --- | --- |
-| `get_store` | The account and store the token belongs to |
-| `find_inventory` | Search inventory by title, SKU or brand |
-| `list_listings` | Listings filtered by status and marketplace |
-| `list_orders` | Recent orders with fees, buyer and shipping status |
-| `sales_summary` | Sales, revenue, fees and net profit for the last N days, overall and by marketplace |
-| `list_offers` | Open buyer offers (read-only) |
-| `marketplace_health` | Which marketplace connections need a fresh sign-in |
-
-## Use it as an MCP server
-
-Start the app locally (see [Quick start](#quick-start)); the MCP endpoint is then
-`http://127.0.0.1:7860/gradio_api/mcp/`. Send your token as a header:
-
-```json
-{
-  "mcpServers": {
-    "crossly-hf": {
-      "url": "http://127.0.0.1:7860/gradio_api/mcp/",
-      "headers": { "X-Crossly-Token": "crossly_pat_live_..." }
-    }
-  }
-}
-```
-
-Once the Space is published, the same endpoint will be served from its `hf.space` address. For the full Crossly API (crossposting, repricing, delisting, answering offers, shipping) use Crossly's hosted MCP
-server instead: `https://crossly.net/mcp` with OAuth sign-in. See https://crossly.net/docs/mcp-agent.
+[`examples/gradio`](examples/gradio) keeps a small read-only Gradio app that exposes seven Crossly tools over MCP.
+It is an example to run locally, not part of the Space.
 
 ## Links
 
 - Source: https://github.com/crossly-dev/crossly-hf-space
-- Crossly MCP server: https://github.com/crossly-dev/crossly-mcp
 - Support: support@crossly.net · Privacy: https://crossly.net/legal/privacy · Terms: https://crossly.net/legal/terms
 
 MIT licensed.

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossly MCP server</title>
+<meta name="description" content="Crossly MCP server: let an AI agent work with a reseller's inventory, listings, orders and offers.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#fff;--fg:#0a0a0b;--muted:#52525b;--line:#e4e4e7;--card:#f6f6f7;--code:#0a0a0b;--codefg:#f4f4f5;--accent:#047857;--btn:#0a0a0b;--btnfg:#fff;--focus:#047857}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0a0b;--fg:#f4f4f5;--muted:#a1a1aa;--line:#27272a;--card:#141416;--code:#050506;--codefg:#f4f4f5;--accent:#10b981;--btn:#10b981;--btnfg:#04130d;--focus:#34d399}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-weight:700;letter-spacing:-.01em}
+.brand svg{width:44px;height:44px;flex:none}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px}
+h2{font-size:1.4rem;letter-spacing:-.015em;margin:0 0 12px}
+h3{font-size:1rem;margin:0 0 4px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:0}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+p{margin:0 0 12px;max-width:68ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{color:var(--muted);margin:0;font-size:.95rem}
+.snip{margin:16px 0 0}
+.snip-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.snip-head strong{font-size:.95rem}
+pre{margin:0;background:var(--code);color:var(--codefg);border-radius:12px;padding:16px;overflow-x:auto;font:.85rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line)}
+.copy{font:inherit;font-size:.85rem;font-weight:600;background:var(--btn);color:var(--btnfg);border:0;border-radius:8px;padding:6px 14px;cursor:pointer;min-height:32px}
+.copy:hover{opacity:.88}
+.copy[hidden]{display:none}
+ul.tidy{padding-left:1.2rem;margin:0}
+ul.tidy li{margin:6px 0;max-width:68ch}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:0}
+footer{padding:32px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+code.i{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="brand">
+<svg viewBox="0 0 44 44" role="img" aria-label="Crossly"><rect width="44" height="44" rx="12" fill="#0a0a0b"/><g transform="translate(11 11)" stroke-width="6" stroke-linecap="round" fill="none"><line x1="0" y1="0" x2="22" y2="22" stroke="#fff"/><line x1="22" y1="0" x2="0" y2="22" stroke="#10b981"/></g></svg>
+<span>Crossly</span>
+</div>
+<h1>Crossly MCP server</h1>
+<p class="lead">Crossly is a crosslisting tool for resellers (eBay, Poshmark, Mercari, Depop and more). This server lets an AI agent work with a seller's inventory, listings, orders and offers.</p>
+</div>
+</header>
+<main class="wrap">
+<section aria-labelledby="connect">
+<h2 id="connect">Connect</h2>
+<p>The hosted server speaks Streamable HTTP at <code class="i">https://crossly.net/mcp</code>. Your client opens a browser and you sign in with Crossly (OAuth). For scripts and clients without OAuth, use a personal access token from Settings &rarr; API &amp; developers &rarr; Personal Access Tokens.</p>
+
+<div class="snip"><div class="snip-head"><strong>Hosted endpoint</strong><button class="copy" type="button" data-copy="c1" hidden>Copy</button></div>
+<pre id="c1" tabindex="0">https://crossly.net/mcp</pre></div>
+
+<div class="snip"><div class="snip-head"><strong>Claude Code</strong><button class="copy" type="button" data-copy="c2" hidden>Copy</button></div>
+<pre id="c2" tabindex="0">claude mcp add --transport http crossly https://crossly.net/mcp</pre></div>
+
+<div class="snip"><div class="snip-head"><strong>Local server (npm)</strong><button class="copy" type="button" data-copy="c3" hidden>Copy</button></div>
+<pre id="c3" tabindex="0">CROSSLY_PAT=crossly_pat_live_... npx -y @crossly/mcp</pre></div>
+
+<div class="snip"><div class="snip-head"><strong>Container</strong><button class="copy" type="button" data-copy="c4" hidden>Copy</button></div>
+<pre id="c4" tabindex="0">docker run -i --rm -e CROSSLY_PAT=crossly_pat_live_... ghcr.io/crossly-dev/crossly-mcp</pre></div>
+
+<div class="snip"><div class="snip-head"><strong>mcp.json (local server)</strong><button class="copy" type="button" data-copy="c5" hidden>Copy</button></div>
+<pre id="c5" tabindex="0">{
+  "mcpServers": {
+    "crossly": {
+      "command": "npx",
+      "args": ["-y", "@crossly/mcp"],
+      "env": { "CROSSLY_PAT": "crossly_pat_live_..." }
+    }
+  }
+}</pre></div>
+
+<div class="snip"><div class="snip-head"><strong>mcp.json (hosted, with a token)</strong><button class="copy" type="button" data-copy="c6" hidden>Copy</button></div>
+<pre id="c6" tabindex="0">{
+  "mcpServers": {
+    "crossly": {
+      "url": "https://crossly.net/mcp",
+      "headers": { "Authorization": "Bearer crossly_pat_live_..." }
+    }
+  }
+}</pre></div>
+</section>
+
+<section aria-labelledby="can">
+<h2 id="can">What it can do</h2>
+<p>An agent can drive a seller's store through the Crossly seller API.</p>
+<div class="grid">
+<div class="card"><h3>Listings</h3><p>Create listings and crosspost them to Poshmark, Mercari, eBay, Etsy, Depop, Grailed and more; edit prices.</p></div>
+<div class="card"><h3>Orders</h3><p>Submit tracking on orders.</p></div>
+<div class="card"><h3>Messages and offers</h3><p>Reply to buyer messages; accept or counter offers.</p></div>
+<div class="card"><h3>Analytics</h3><p>Run sales and profit analytics.</p></div>
+<div class="card"><h3>Automation</h3><p>Configure automation rules.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="safety">
+<h2 id="safety">Safety</h2>
+<ul class="tidy">
+<li>Every tool call runs as the signed-in account (OAuth or token), with that token's scopes.</li>
+<li>Destructive operations such as mass delist, mass reprice or mass archive return a preview first. The agent must re-call with a single-use confirm token that expires after 5 minutes.</li>
+<li>The hosted server's default toolset leaves out tools that move money, and tools are annotated read-only or destructive.</li>
+</ul>
+</section>
+
+<section aria-labelledby="links">
+<h2 id="links">Links</h2>
+<ul class="links">
+<li><a href="https://crossly.net/docs/mcp-agent">Docs guide</a></li>
+<li><a href="https://github.com/crossly-dev/crossly-mcp">GitHub repo</a></li>
+<li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=net.crossly">MCP Registry: net.crossly/crossly</a></li>
+<li><a href="https://www.npmjs.com/package/@crossly/mcp">npm</a></li>
+<li><a href="https://crossly.net/register">Create a free account</a></li>
+<li><a href="mailto:support@crossly.net">support@crossly.net</a></li>
+</ul>
+</section>
+
+<section aria-labelledby="demo">
+<h2 id="demo">Run the demo locally</h2>
+<p>This repository also keeps a small read-only Gradio example. Run it on your own machine; see <a href="https://github.com/crossly-dev/crossly-hf-space/tree/main/examples/gradio">examples/gradio</a>.</p>
+</section>
+</main>
+<footer><div class="wrap">Crossly: list once, sell everywhere. MIT licensed.</div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.hidden=false;
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).textContent;
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+    function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}}
+  });
+});
+</script>
+</body>
+</html>

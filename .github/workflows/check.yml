@@ -10,9 +10,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: Import app and list API endpoints
+      - name: Space config is static
         run: |
+          head -20 README.md | grep -q '^sdk: static$'
+          head -20 README.md | grep -q '^app_file: index.html$'
+          test -f index.html
+          test ! -f app.py
+      - name: Validate index.html and check its links
+        run: python scripts/check_static.py
+      - name: Gradio example still imports
+        run: |
+          pip install -r examples/gradio/requirements.txt
+          cd examples/gradio
           python - <<'PY'
           import app
           names = {fn.__name__ for fn in app.TOOLS}
@@ -21,6 +30,3 @@ jobs:
           assert not missing, missing
           print("endpoints:", sorted(deps))
           PY
-      - name: Launch with MCP and check the MCP schema
-        run: |
-          python -c "import app; app.demo.launch(mcp_server=True, server_port=7860, prevent_thread_lock=True); import time, urllib.request, json; time.sleep(5); s=json.load(urllib.request.urlopen('http://127.0.0.1:7860/gradio_api/mcp/schema')); n=[t['name'] for t in s]; print(n); assert len(n)>=7"
